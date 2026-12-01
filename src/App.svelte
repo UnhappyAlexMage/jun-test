@@ -137,8 +137,17 @@
   let query = '';
   let sort = 'price';
   let specialOffersFlats = [];
+  let currentPage = 1;
+  let pageSize = 8;
+  let totalFound = 0;
+  let totalPages = 1;
 
   $: roomOptions = (config.filters && config.filters.rooms) || [0, 1, 2, 3, 4];
+  
+  $: {
+    rooms, areaFrom, areaTo, priceFrom, priceTo, floorFrom, floorTo, query, sort;
+    currentPage = 1;
+  }
 
   $: {
     let list = flats.map((f) => ({
@@ -154,13 +163,21 @@
     if (floorFrom) list = list.filter((f) => f.floor >= floorFrom);
     if (floorTo) list = list.filter((f) => f.floor <= floorTo);
     if (query) list = list.filter((f) => found.indexOf(f.id) > -1);
+
     list.sort((a, b) => {
       if (sort === 'price-desc') return b.price - a.price;
       if (sort === 'area') return a.area - b.area;
       if (sort === 'floor') return a.floor - b.floor;
       return a.price - b.price;
     });
-    groups = buildings.map((b) => ({ ...b, flats: list.filter((f) => f.building === b.name) }));
+
+    totalFound = list.length;
+    totalPages = Math.ceil(totalFound/ pageSize);
+
+    const startIndexPagination = (currentPage - 1) * pageSize; //0
+    const endIndexPagination = startIndexPagination + pageSize; // 16
+    const paginatedList = list.slice(startIndexPagination, endIndexPagination); // 0 - 16 
+
     window.appState.filters = { rooms, areaFrom, areaTo, priceFrom, priceTo, floorFrom, floorTo, query, sort };
     window.appState.favorites = favorites;
   }
