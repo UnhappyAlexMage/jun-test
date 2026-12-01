@@ -7,6 +7,11 @@
   export let config = {};
   export let onOpen = () => {};
   export let onFavorite = () => {};
+  export let totalPages = 1;
+  export let currentPage = 1;
+
+
+  $: hasFlats = groups.some(group => group.flats.length > 0);
 </script>
 
 <div class="sheet" style="width: 760px">
@@ -14,19 +19,28 @@
     {total} homes in four buildings. Three- and four-bedroom homes include a parking space.
   </p>
 
-  {#each groups as group}
-    {#if group.flats.length}
-      <div class="sheet-group">
-        <h3 class="sheet-group-title">{group.title}</h3>
-        <div class="sheet-items">
-          {#each group.flats as flat}
-            <FlatCard {flat} {favorites} {config} {onOpen} {onFavorite} />
-          {/each}
+  {#if hasFlats}
+    {#each groups as group}
+      {#if group.flats.length}
+        <div class="sheet-group">
+          <h3 class="sheet-group-title">{group.title}</h3>
+          <div class="sheet-items">
+            {#each group.flats as flat}
+              <FlatCard {flat} {favorites} {config} {onOpen} {onFavorite} />
+            {/each}
+          </div>
         </div>
-      </div>
-    {/if}
-  {/each}
-
+      {/if}
+    {/each}
+    <div class="pagination">
+      <button class="pagination-btn" type="button" disabled={currentPage === 1} on:click={() => currentPage--}>Back</button>
+      <span class="pagination-info">Page {currentPage} of {totalPages}</span>
+      <button class="pagination-btn" type="button"  disabled={currentPage === totalPages} on:click={() => currentPage++}>Next</button>
+    </div>
+    {:else} 
+      <div class="nothing-found">Unfortunately, nothing was found</div>
+  {/if}
+      
   <p class="sheet-end">
     Sales office open daily, 10:00 to 19:00<br />
     {config.address || '1 Crane Walk, Larch Quay'}
