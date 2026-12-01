@@ -89,6 +89,32 @@
     margin-top: 64px;
   }
 
+  .pagination {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+
+    margin-top: 64px;
+  }
+
+  .pagination-btn {
+    padding: 10px 30px 10px 30px;
+    font-size: 28px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .pagination-info {
+    font-size: var(--step-lead);
+  }
+
+  .nothing-found {
+    margin-top: 72px !important;
+    font-size: var(--step-body);
+    line-height: 1.6;
+    text-align: center;
+  }
+
   .sheet-group-title {
     margin-bottom: 28px !important;
     font-size: var(--step-lead) !important;
