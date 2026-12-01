@@ -178,6 +178,7 @@
     const endIndexPagination = startIndexPagination + pageSize; // 16
     const paginatedList = list.slice(startIndexPagination, endIndexPagination); // 0 - 16 
 
+    groups = buildings.map((b) => ({ ...b, flats: paginatedList.filter((f) => f.building === b.name) }));
     window.appState.filters = { rooms, areaFrom, areaTo, priceFrom, priceTo, floorFrom, floorTo, query, sort };
     window.appState.favorites = favorites;
   }
@@ -1010,10 +1011,11 @@
         </div>
       </div>
       <div class="col-8">
-        <FlatList {groups} total={flats.length} {favorites} {config} onOpen={openFlat} onFavorite={toggleFavorite} />
+        <FlatList {groups} total={totalFound} {favorites} {config} onOpen={openFlat} onFavorite={toggleFavorite} bind:totalPages bind:currentPage/>
       </div>
     </div>
   </section>
+
   <section id="location" class="location">
     <div class="location-map" bind:this={mapEl}></div>
     <div class="location-card">
