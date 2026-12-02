@@ -956,8 +956,8 @@
 
 
   <section id="catalog" class="catalog wrap">
-    <div class="row">
-      <div class="col-4">
+    <div class="row" style="flex-direction: column;">
+      <div class="col-4" style="max-width: 100vw; width: 100%">
         <h2 class="section-title">Choose a home</h2>
         <div class="catalog-side">
           <div class="filter" style="margin-top: 44px">
@@ -1010,7 +1010,7 @@
           <a class="catalog-clear link-line" href="#catalog" on:click|preventDefault={clearFilters}>Clear filters</a>
         </div>
       </div>
-      <div class="col-8">
+      <div class="col-8" style="width: 100%; max-width: 100vw;">
         <FlatList {groups} total={totalFound} {favorites} {config} onOpen={openFlat} onFavorite={toggleFavorite} bind:totalPages bind:currentPage/>
       </div>
     </div>
@@ -1302,6 +1302,7 @@
     align-items: center;
     justify-content: flex-end;
     height: 84px;
+    
     padding: 0 var(--margin);
     font-size: 15px;
     transition: top 0.45s var(--ease-out);
@@ -2084,7 +2085,7 @@
   }
 
   .mortgage {
-    min-width: 1200px;
+    /* min-width: 1200px; */
     padding-top: 184px;
     padding-bottom: 184px;
   }
@@ -2845,5 +2846,69 @@
 
   :global(.cw-btn:hover) {
     background: var(--ink) !important;
+  }
+
+  @media (max-width: 991px) {
+    .top {
+      position: fixed; /* Убедимся, что она зафиксирована */
+      width: 100% !important;
+      max-width: 100vw !important; /* Жестко ограничиваем ширину экраном телефона */
+      overflow: hidden !important; /* 🌟 ВСЁ, ЧТО ВЫЛЕЗАЕТ ВПРАВО, БУДЕТ СРЕЗАНО И НЕ СОЗДАСТ БЕЛЫЙ ЭКРАН */
+      
+      height: auto !important;
+      padding: 16px !important;
+      display: flex !important;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Скрываем всё лишнее, что не влезает по дизайну на мобилку */
+    .top-nav,
+    .top-phone,
+    .top-call,
+    .top-band { /* Скрываем анимационную полосу, если она ломает верстку */
+      display: none !important;
+    }
+
+    .top-logo {
+      margin-right: 0 !important;
+    }
+
+    .top-btn {
+      margin-left: 0 !important; /* Убираем жесткий десктопный отступ */
+      font-size: 14px !important;
+      padding: 8px 16px !important;
+      white-space: nowrap; /* Чтобы текст кнопки не переносился некрасиво */
+    }
+
+  .location {
+    min-width: 100% !important; /* Убираем жесткие 1200px, делаем блок резиновым */
+    width: 100% !important;
+    height: auto !important; /* На мобилке лучше выстроить их друг под друга */
+    display: flex;
+    flex-direction: column-reverse; /* Сначала карточка со списком мест, ниже сама карта */
+  }
+
+  .location-map {
+    position: relative !important; /* Выбиваем из абсолютного позиционирования */
+    width: 100% !important;
+    height: 350px !important; /* Задаем фиксированную удобную высоту для карты на телефоне */
+  }
+
+  .location-card {
+    position: relative !important; /* Выбиваем из абсолютных координат десктопной сетки */
+    top: auto !important;
+    bottom: auto !important;
+    left: auto !important; /* Сбрасываем calc, ломающий верстку */
+    width: 100% !important; /* Карточка занимает всю ширину экрана */
+    margin: 0 !important;
+    padding: 24px 16px !important;
+    box-sizing: border-box;
+  }
+  .catalog {
+    width: 100%;
+    max-width: 100vw;
+  }
   }
 </style>
