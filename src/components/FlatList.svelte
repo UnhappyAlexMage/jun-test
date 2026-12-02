@@ -14,7 +14,7 @@
   $: hasFlats = groups.some(group => group.flats.length > 0);
 </script>
 
-<div class="sheet" style="width: 760px">
+<div class="sheet" style="max-width: 100vw; width: 100%">
   <p class="sheet-note">
     {total} homes in four buildings. Three- and four-bedroom homes include a parking space.
   </p>
@@ -33,9 +33,9 @@
       {/if}
     {/each}
     <div class="pagination">
-      <button class="pagination-btn" type="button" disabled={currentPage === 1} on:click={() => currentPage--}>Back</button>
+      <button class="btn pagination-btn" type="button" disabled={currentPage === 1} on:click={() => currentPage--}>Back</button>
       <span class="pagination-info">Page {currentPage} of {totalPages}</span>
-      <button class="pagination-btn" type="button"  disabled={currentPage === totalPages} on:click={() => currentPage++}>Next</button>
+      <button class="btn pagination-btn" type="button"  disabled={currentPage === totalPages} on:click={() => currentPage++}>Next</button>
     </div>
     {:else} 
       <div class="nothing-found">Unfortunately, nothing was found</div>
@@ -90,6 +90,7 @@
   }
 
   .pagination {
+    width: 100%;
     display: flex;
     justify-content: space-around;
     align-items: center;
@@ -99,7 +100,6 @@
 
   .pagination-btn {
     padding: 10px 30px 10px 30px;
-    font-size: 28px;
     font-weight: 600;
     cursor: pointer;
   }
